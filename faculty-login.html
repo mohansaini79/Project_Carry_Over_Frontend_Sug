@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Login - Shobhit University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+          .gradient-bg {
+  background: linear-gradient(
+    135deg,
+   
+    #3a973d 50%,     /* deep university green */
+    #26a157 100%  /* balanced green */
+    /* light edge */
+  );
+}
+.btn-university {
+  background: linear-gradient(
+    135deg,
+    #2f8f46 0%,     /* dark university green */
+    #3a973d 45%,    /* main green */
+    #26a157 100%    /* soft green */
+  );
+  color: white;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn-university:hover {
+  background: linear-gradient(
+    135deg,
+    #267c3c 0%,
+    #2f8f46 50%,
+    #1f8f4e 100%
+  );
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <i class="fas fa-university text-2xl"></i>
+                    <span class="text-xl font-bold">Shobhit University - Faculty Portal</span>
+                </a>
+                <div class="space-x-4">
+                    <a href="login.html" class="hover:text-purple-200">
+                        <i class="fas fa-user-graduate mr-2"></i>Student Login
+                    </a>
+                    <a href="index.html" class="hover:text-purple-200">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full">
+            <!-- Card -->
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div class="gradient-bg px-8 py-6 text-center">
+                    <div class="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chalkboard-teacher text-purple-600 text-4xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-white">Faculty Login</h2>
+                    <p class="text-purple-100 mt-2">Access Faculty Dashboard & Manage Applications</p>
+                </div>
+
+                <div class="px-8 py-8">
+                    <!-- Success/Error Message -->
+                    <div id="message" class="hidden mb-4 p-4 rounded-lg"></div>
+
+                    <form id="facultyLoginForm" class="space-y-6">
+                        <!-- Faculty ID -->
+                        <div>
+                            <label for="facultyId" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-id-badge mr-2 text-blue-600"></i>Faculty ID
+                            </label>
+                            <input 
+                                type="text" 
+                                id="facultyId" 
+                                name="facultyId" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                placeholder="Enter your faculty ID (e.g., FAC001)"
+                                required
+                            >
+                            <p class="text-xs text-gray-500 mt-1">Demo ID: FAC001, FAC002, HOD001</p>
+                        </div>
+
+                        <!-- Password -->
+                        <div>
+                            <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-lock mr-2 text-blue-600"></i>Password
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                    placeholder="Enter your password"
+                                    required
+                                >
+                                <button 
+                                    type="button" 
+                                    id="togglePassword" 
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                                >
+                                    <i class="fas fa-eye" id="eyeIcon"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Demo Password: admin123</p>
+                        </div>
+
+                        <!-- Role Selection -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-user-tag mr-2 text-blue-600"></i>Login As
+                            </label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <label class="flex items-center justify-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-500 transition">
+                                    <input type="radio" name="role" value="Faculty" class="hidden peer" required>
+                                    <div class="text-center peer-checked:text-blue-600">
+                                        <i class="fas fa-user text-xl mb-1"></i>
+                                        <p class="text-sm font-semibold">Faculty</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-center justify-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-500 transition">
+                                    <input type="radio" name="role" value="Coordinator" class="hidden peer">
+                                    <div class="text-center peer-checked:text-blue-600">
+                                        <i class="fas fa-user-tie text-xl mb-1"></i>
+                                        <p class="text-sm font-semibold">Coordinator</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-center justify-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-500 transition">
+                                    <input type="radio" name="role" value="HOD" class="hidden peer">
+                                    <div class="text-center peer-checked:text-blue-600">
+                                        <i class="fas fa-user-shield text-xl mb-1"></i>
+                                        <p class="text-sm font-semibold">HOD</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Remember Me -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input 
+                                    type="checkbox" 
+                                    id="remember" 
+                                    class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                                >
+                                <label for="remember" class="ml-2 text-sm text-gray-700">Remember me</label>
+                            </div>
+                            <a href="#" class="text-sm text-blue-600 hover:text-blue-800 font-semibold">Forgot Password?</a>
+                        </div>
+
+                        <!-- Login Button -->
+                        <button 
+                            type="submit" 
+                            class="w-full btn-university py-3 rounded-lg font-semibold transition hover:shadow-xl"
+                        >
+                            <i class="fas fa-sign-in-alt mr-2"></i>Login to Faculty Dashboard
+                        </button>
+                    </form>
+
+                    <!-- Demo Credentials Info -->
+                    <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <p class="text-sm font-semibold text-blue-800 mb-2">
+                            <i class="fas fa-info-circle mr-2"></i>Demo Credentials:
+                        </p>
+                        <div class="text-xs text-blue-700 space-y-1">
+                            <p><strong>Faculty:</strong> FAC001 / admin123</p>
+                            <p><strong>Coordinator:</strong> FAC002 / admin123</p>
+                            <p><strong>HOD:</strong> HOD001 / admin123</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="mt-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                <p class="text-sm text-yellow-800 text-center">
+                    <i class="fas fa-shield-alt mr-2"></i>
+                    For security reasons, do not share your login credentials
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/toast-notification.js"></script>
+    <script src="assets/js/faculty-auth.js"></script>
+    <script src="js/fac-login.js">
+        // Toggle Password Visibility
+        </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - Shobhit University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+       .gradient-bg {
+  background: linear-gradient(
+    135deg,
+   
+    #3a973d 50%,     /* deep university green */
+    #26a157 100%  /* balanced green */
+    /* light edge */
+  );
+}
+.btn-university {
+  background: linear-gradient(
+    135deg,
+    #2f8f46 0%,     /* dark university green */
+    #3a973d 45%,    /* main green */
+    #26a157 100%    /* soft green */
+  );
+  color: white;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn-university:hover {
+  background: linear-gradient(
+    135deg,
+    #267c3c 0%,
+    #2f8f46 50%,
+    #1f8f4e 100%
+  );
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <i class="fas fa-university text-2xl"></i>
+                    <span class="text-xl font-bold">Shobhit University</span>
+                </a>
+                <a href="index.html" class="hover:text-purple-200">
+                    <i class="fas fa-home mr-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full">
+            <!-- Card -->
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div class="gradient-bg px-8 py-6 text-center">
+                    <div class="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-graduate text-purple-600 text-4xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-white">Student Login</h2>
+                    <p class="text-purple-100 mt-2">Access your examination portal</p>
+                </div>
+
+                <div class="px-8 py-8">
+                    <!-- Success/Error Message -->
+                    <div id="message" class="hidden mb-4 p-4 rounded-lg"></div>
+
+                    <form id="loginForm" class="space-y-6">
+                        <!-- Roll Number -->
+                        <div>
+                            <label for="rollNumber" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-id-card mr-2 text-blue-600"></i>Roll Number
+                            </label>
+                            <input 
+                                type="text" 
+                                id="rollNumber" 
+                                name="rollNumber" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                placeholder="Enter your roll number (e.g., 33019900604)"
+                                required
+                                maxlength="11"
+                            >
+                            <p class="text-xs text-gray-500 mt-1">Enter your 11-digit roll number</p>
+                        </div>
+
+                        <!-- Password -->
+                        <div>
+                            <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-lock mr-2 text-blue-600"></i>Password
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                    placeholder="Enter your password"
+                                    required
+                                >
+                                <button 
+                                    type="button" 
+                                    id="togglePassword" 
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                                >
+                                    <i class="fas fa-eye" id="eyeIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input 
+                                    type="checkbox" 
+                                    id="remember" 
+                                    class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                                >
+                                <label for="remember" class="ml-2 text-sm text-gray-700">Remember me</label>
+                            </div>
+                            <a href="#" class="text-sm text-blue-600 hover:text-blue-800 font-semibold">Forgot Password?</a>
+                        </div>
+
+                        <!-- Login Button -->
+                     <button type="submit"
+  class="w-full btn-university py-3 rounded-lg font-semibold transition hover:shadow-xl">
+  <i class="fas fa-sign-in-alt mr-2"></i>
+  Login to Dashboard
+</button>
+                    </form>
+
+                    <!-- Registration Link -->
+                    <div class="mt-6 text-center">
+                        <p class="text-gray-600">Don't have an account?</p>
+                        <a href="register.html" class="text-blue-600 hover:text-blue-800 font-semibold">
+                            Register as New Student <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <p class="text-sm text-blue-800 text-center">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    For any login issues, contact CSE Department office
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/toast-notification.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="js/login.js">
+        
+    </script>
+</body>
+</html>

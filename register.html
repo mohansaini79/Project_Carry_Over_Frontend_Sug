@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - Shobhit University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+       .gradient-bg {
+  background: linear-gradient(
+    135deg,
+   
+    #3a973d 50%,     /* deep university green */
+    #26a157 100%  /* balanced green */
+    /* light edge */
+  );
+}
+.btn-university {
+  background: linear-gradient(
+    135deg,
+    #2f8f46 0%,     /* dark university green */
+    #3a973d 45%,    /* main green */
+    #26a157 100%    /* soft green */
+  );
+  color: white;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn-university:hover {
+  background: linear-gradient(
+    135deg,
+    #267c3c 0%,
+    #2f8f46 50%,
+    #1f8f4e 100%
+  );
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <i class="fas fa-university text-2xl"></i>
+                    <span class="text-xl font-bold">Shobhit University</span>
+                </a>
+                <div class="space-x-4">
+                    <a href="login.html" class="hover:text-purple-200">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </a>
+                    <a href="index.html" class="hover:text-purple-200">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Form -->
+    <div class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto">
+            <!-- Card -->
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div class="gradient-bg px-8 py-6 text-center">
+                    <div class="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-plus text-purple-600 text-4xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-white">New Student Registration</h2>
+                    <p class="text-purple-100 mt-2">Create your account to apply for examinations</p>
+                </div>
+
+                <div class="px-8 py-8">
+                    <!-- Success/Error Message -->
+                    <div id="message" class="hidden mb-4 p-4 rounded-lg"></div>
+
+                    <form id="registerForm" class="space-y-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="fullName" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-user mr-2 text-blue-600"></i>Full Name (As per High School Records)
+                            </label>
+                            <input 
+                                type="text" 
+                                id="fullName" 
+                                name="fullName" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition uppercase"
+                                placeholder="ENTER YOUR FULL NAME IN BLOCK LETTERS"
+                                required
+                                pattern="[A-Z\s]+"
+                                title="Please use capital letters only"
+                            >
+                        </div>
+
+                        <!-- Father's Name -->
+                        <div>
+                            <label for="fatherName" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-user-tie mr-2 text-blue-600"></i>Father's Name (As per High School Records)
+                            </label>
+                            <input 
+                                type="text" 
+                                id="fatherName" 
+                                name="fatherName" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition uppercase"
+                                placeholder="ENTER FATHER'S NAME IN BLOCK LETTERS"
+                                required
+                                pattern="[A-Z\s]+"
+                                title="Please use capital letters only"
+                            >
+                        </div>
+
+                        <!-- Roll Number -->
+                        <div>
+                            <label for="rollNumber" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-id-card mr-2 text-blue-600"></i>University Roll Number (11 Digits)
+                            </label>
+                            <input 
+                                type="text" 
+                                id="rollNumber" 
+                                name="rollNumber" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                placeholder="33019900604"
+                                required
+                                pattern="\d{11}"
+                                title="Enter 11-digit roll number"
+                                maxlength="11"
+                            >
+                            <p class="text-xs text-gray-500 mt-1">Enter your 11-digit university roll number</p>
+                        </div>
+
+                        <!-- Course & Branch -->
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="course" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    <i class="fas fa-book mr-2 text-blue-600"></i>Course
+                                </label>
+                                <select 
+                                    id="course" 
+                                    name="course" 
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                    required
+                                >
+                                    <option value="">Select Course</option>
+                                    <option value="BCA">BCA</option>
+                                    <option value="MCA">MCA</option>
+                                    <option value="B.Tech">B.Tech</option>
+                                    <option value="M.Tech">M.Tech</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="branch" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    <i class="fas fa-code-branch mr-2 text-blue-600"></i>Branch
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="branch" 
+                                    name="branch" 
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                    placeholder="e.g., CSE"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Year of Admission -->
+                        <div>
+                            <label for="yearOfAdmission" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-calendar mr-2 text-blue-600"></i>Year of Admission
+                            </label>
+                            <input 
+                                type="number" 
+                                id="yearOfAdmission" 
+                                name="yearOfAdmission" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                placeholder="2022"
+                                required
+                                min="2015"
+                                max="2026"
+                            >
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div>
+                            <label for="dob" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-birthday-cake mr-2 text-blue-600"></i>Date of Birth
+                            </label>
+                            <input 
+                                type="date" 
+                                id="dob" 
+                                name="dob" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                required
+                            >
+                        </div>
+
+                        <!-- Gender -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-venus-mars mr-2 text-blue-600"></i>Gender
+                            </label>
+                            <div class="flex space-x-6">
+                                <label class="flex items-center">
+                                    <input type="radio" name="gender" value="Male" class="w-4 h-4 text-blue-600" required>
+                                    <span class="ml-2 text-gray-700">Male</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="gender" value="Female" class="w-4 h-4 text-blue-600" required>
+                                    <span class="ml-2 text-gray-700">Female</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Category -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-users mr-2 text-blue-600"></i>Category
+                            </label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <label class="flex items-center">
+                                    <input type="radio" name="category" value="General" class="w-4 h-4 text-blue-600" required>
+                                    <span class="ml-2 text-gray-700">General</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="category" value="SC" class="w-4 h-4 text-blue-600" required>
+                                    <span class="ml-2 text-gray-700">SC</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="category" value="ST" class="w-4 h-4 text-blue-600" required>
+                                    <span class="ml-2 text-gray-700">ST</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="category" value="OBC" class="w-4 h-4 text-blue-600" required>
+                                    <span class="ml-2 text-gray-700">OBC</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Number -->
+                        <div>
+                            <label for="mobile" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-mobile-alt mr-2 text-blue-600"></i>Mobile Number
+                            </label>
+                            <input 
+                                type="tel" 
+                                id="mobile" 
+                                name="mobile" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                placeholder="Enter 10-digit mobile number"
+                                required
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                            >
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-envelope mr-2 text-blue-600"></i>Email Address
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                placeholder="your.email@example.com"
+                                required
+                            >
+                        </div>
+
+                        <!-- Password -->
+                        <div>
+                            <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-lock mr-2 text-blue-600"></i>Create Password
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                    placeholder="Create a strong password"
+                                    required
+                                    minlength="8"
+                                >
+                                <button 
+                                    type="button" 
+                                    id="togglePassword" 
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                                >
+                                    <i class="fas fa-eye" id="eyeIcon"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Minimum 8 characters required</p>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-lock mr-2 text-blue-600"></i>Confirm Password
+                            </label>
+                            <input 
+                                type="password" 
+                                id="confirmPassword" 
+                                name="confirmPassword" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+                                placeholder="Re-enter your password"
+                                required
+                            >
+                        </div>
+
+                        <!-- Terms & Conditions -->
+                        <div class="flex items-start">
+                            <input 
+                                type="checkbox" 
+                                id="terms" 
+                                class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 mt-1"
+                                required
+                            >
+                            <label for="terms" class="ml-3 text-sm text-gray-700">
+                                I hereby declare that the information provided above is correct to the best of my knowledge and belief. I understand that any false information may lead to cancellation of my application.
+                            </label>
+                        </div>
+
+                        <!-- Register Button -->
+                        <button 
+                            type="submit" 
+                            class="w-full btn-university py-3 rounded-lg font-semibold transition hover:shadow-xl"
+                        >
+                            <i class="fas fa-user-plus mr-2"></i>Register Account
+                        </button>
+                    </form>
+
+                    <!-- Login Link -->
+                    <div class="mt-6 text-center">
+                        <p class="text-gray-600">Already have an account?</p>
+                        <a href="login.html" class="text-blue-600 hover:text-blue-800 font-semibold">
+                            Login Here <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/toast-notification.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="js/register.js">
+        // Restrict roll number to numbers only
+  
+    </script>
+</body>
+</html>

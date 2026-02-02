@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Payment - Shobhit University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+  background: linear-gradient(
+    135deg,
+   
+    #3a973d 50%,     /* deep university green */
+    #26a157 100%  /* balanced green */
+    /* light edge */
+  );
+}
+.btn-university {
+  background: linear-gradient(
+    135deg,
+    #2f8f46 0%,     /* dark university green */
+    #3a973d 45%,    /* main green */
+    #26a157 100%    /* soft green */
+  );
+  color: white;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn-university:hover {
+  background: linear-gradient(
+    135deg,
+    #267c3c 0%,
+    #2f8f46 50%,
+    #1f8f4e 100%
+  );
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-university text-2xl"></i>
+                    <span class="text-xl font-bold">Payment Instructions</span>
+                </div>
+                <a href="dashboard.html" class="hover:text-purple-200">
+                    <i class="fas fa-home mr-2"></i>Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- Application Summary -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800 flex items-center">
+                        <i class="fas fa-receipt mr-3 text-green-600"></i>Application Submitted Successfully!
+                    </h2>
+                    <i class="fas fa-check-circle text-green-600 text-5xl"></i>
+                </div>
+
+                <div class="bg-green-50 border-2 border-green-300 rounded-lg p-6 mb-6">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-sm text-green-700">Application ID</p>
+                            <p class="text-xl font-bold text-green-900" id="applicationId">APP1737564000</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-green-700">Submission Date</p>
+                            <p class="text-xl font-bold text-green-900" id="submissionDate">22/01/2026</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+                    <p class="text-blue-800">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        <strong>Important:</strong> Your application is pending payment verification. Please complete the payment process below.
+                    </p>
+                </div>
+
+                <!-- Amount to Pay -->
+                <div class="text-center bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl p-8 mb-6">
+                    <p class="text-lg mb-2">Total Amount Payable</p>
+                    <p class="text-6xl font-bold" id="totalAmount">₹2400</p>
+                    <p class="text-purple-200 mt-2">Examination Fee (Non-Refundable)</p>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-credit-card mr-3 text-blue-600"></i>Payment Methods
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- Bank Transfer -->
+                    <div class="border-2 border-blue-300 rounded-xl p-6 bg-blue-50">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-university text-blue-600 text-3xl mr-3"></i>
+                            <h4 class="text-xl font-bold text-blue-800">Bank Transfer / NEFT / RTGS</h4>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <p class="text-gray-600">Account Name</p>
+                                <p class="font-bold text-gray-800">Shobhit University</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Account Number</p>
+                                <p class="font-bold text-gray-800">1234567890123456</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">IFSC Code</p>
+                                <p class="font-bold text-gray-800">SBIN0001234</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Bank Name</p>
+                                <p class="font-bold text-gray-800">State Bank of India</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Branch</p>
+                                <p class="font-bold text-gray-800">Gangoh, Saharanpur</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UPI Payment -->
+                    <div class="border-2 border-green-300 rounded-xl p-6 bg-green-50">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-mobile-alt text-green-600 text-3xl mr-3"></i>
+                            <h4 class="text-xl font-bold text-green-800">UPI Payment</h4>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-white p-4 rounded-lg inline-block mb-4">
+                                <div class="w-48 h-48 bg-gray-200 flex items-center justify-center rounded-lg">
+                                    <i class="fas fa-qrcode text-gray-400 text-6xl"></i>
+                                </div>
+                            </div>
+                            <p class="font-bold text-gray-800 text-lg mb-2">Scan QR Code</p>
+                            <p class="text-gray-600 text-sm">Or Pay to UPI ID:</p>
+                            <p class="font-bold text-green-700">shobhituniversity@sbi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demand Draft -->
+                <div class="border-2 border-yellow-300 rounded-xl p-6 bg-yellow-50">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-money-check text-yellow-600 text-3xl mr-3"></i>
+                        <h4 class="text-xl font-bold text-yellow-800">Demand Draft (DD)</h4>
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mt-1 mr-2"></i>
+                            <span>DD should be drawn in favor of <strong>"Shobhit University"</strong></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mt-1 mr-2"></i>
+                            <span>DD should be payable at <strong>Gangoh, Saharanpur</strong></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mt-1 mr-2"></i>
+                            <span>Write your <strong>Roll Number and Application ID</strong> on the back of DD</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mt-1 mr-2"></i>
+                            <span>Submit DD at CSE Department Office or send by post</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Payment Instructions -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-list-ol mr-3 text-purple-600"></i>Payment Instructions
+                </h3>
+
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Make Payment</h4>
+                            <p class="text-gray-600">Complete the payment using any of the above methods</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Save Transaction Details</h4>
+                            <p class="text-gray-600">Note down your Transaction ID / UTR Number / DD Number</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Take Screenshot</h4>
+                            <p class="text-gray-600">Capture payment confirmation screenshot or scan DD</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Submit Payment Proof</h4>
+                            <p class="text-gray-600">Click the button below to upload payment proof</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Wait for Verification</h4>
+                            <p class="text-gray-600">Payment verification takes 2-3 working days</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Notes -->
+            <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg mb-8">
+                <h4 class="font-bold text-red-800 mb-3 flex items-center">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>Important Notes
+                </h4>
+                <ul class="space-y-2 text-red-800 text-sm">
+                    <li class="flex items-start">
+                        <i class="fas fa-circle text-xs mt-1.5 mr-3"></i>
+                        <span>Payment must be completed within 24 hours of application submission</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-circle text-xs mt-1.5 mr-3"></i>
+                        <span>Examination fees are non-refundable under any circumstances</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-circle text-xs mt-1.5 mr-3"></i>
+                        <span>Upload clear and readable payment proof (JPEG/PNG, max 2MB)</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-circle text-xs mt-1.5 mr-3"></i>
+                        <span>Application will be rejected if payment is not verified</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-circle text-xs mt-1.5 mr-3"></i>
+                        <span>For payment issues, contact: cse@shobhituniversity.ac.in</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex justify-center space-x-4">
+                <a href="payment-submit.html" class="bg-gradient-to-r from-green-600 to-green-700 text-white px-8 py-4 rounded-lg font-bold text-lg hover:from-green-700 hover:to-green-800 transition shadow-lg hover:shadow-xl">
+                    <i class="fas fa-upload mr-2"></i>Submit Payment Proof
+                </a>
+                <a href="dashboard.html" class="bg-gray-300 text-gray-700 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-400 transition">
+                    <i class="fas fa-home mr-2"></i>Back to Dashboard
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/payment.js">
+      
+    </script>
+</body>
+</html>

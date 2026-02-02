@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Status - Shobhit University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+  background: linear-gradient(
+    135deg,
+   
+    #3a973d 50%,     /* deep university green */
+    #26a157 100%  /* balanced green */
+    /* light edge */
+  );
+}
+.btn-university {
+  background: linear-gradient(
+    135deg,
+    #2f8f46 0%,     /* dark university green */
+    #3a973d 45%,    /* main green */
+    #26a157 100%    /* soft green */
+  );
+  color: white;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn-university:hover {
+  background: linear-gradient(
+    135deg,
+    #267c3c 0%,
+    #2f8f46 50%,
+    #1f8f4e 100%
+  );
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+        
+        /* Toast Notification Styles */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            min-width: 300px;
+            max-width: 400px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 9999;
+            animation: slideInRight 0.4s ease-out, fadeOut 0.4s ease-in 4.6s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .toast-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .toast-error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+        
+        .toast-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+        
+        .toast-info {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+ 
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                transform: translateX(400px);
+            }
+        }
+        
+        .toast-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .toast-close {
+            margin-left: auto;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+            flex-shrink: 0;
+        }
+        
+        .toast-close:hover {
+            opacity: 1;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            padding-bottom: 30px;
+        }
+        
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 3px solid;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 9px;
+            top: 20px;
+            bottom: -10px;
+            width: 2px;
+            background: #e5e7eb;
+        }
+        
+        .timeline-item:last-child .timeline-line {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-university text-2xl"></i>
+                    <span class="text-xl font-bold">Application Status</span>
+                </div>
+                <a href="dashboard.html" class="hover:text-purple-200">
+                    <i class="fas fa-home mr-2"></i>Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-5xl mx-auto">
+            
+            <!-- Header -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2 flex items-center">
+                    <i class="fas fa-clipboard-list mr-3 text-blue-600"></i>My Applications
+                </h2>
+                <p class="text-gray-600">Track and manage your carry over examination applications</p>
+            </div>
+
+            <!-- Applications List -->
+            <div id="applicationsContainer">
+                <!-- Applications will be loaded here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden bg-white rounded-2xl shadow-lg p-12 text-center">
+                <i class="fas fa-folder-open text-gray-300 text-8xl mb-6"></i>
+                <h3 class="text-2xl font-bold text-gray-800 mb-3">No Applications Found</h3>
+                <p class="text-gray-600 mb-6">You haven't submitted any applications yet</p>
+                <a href="application-form.html" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                    <i class="fas fa-plus mr-2"></i>Submit New Application
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="assets/js/toast-notification.js"></script>
+    <script src="js/form-status.js">
+     
+    </script>
+</body>
+</html>

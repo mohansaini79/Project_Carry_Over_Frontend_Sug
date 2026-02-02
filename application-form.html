@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carry Over Examination Form - Shobhit University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+       .gradient-bg {
+  background: linear-gradient(
+    135deg,
+   
+    #3a973d 50%,     /* deep university green */
+    #26a157 100%  /* balanced green */
+    /* light edge */
+  );
+}
+.btn-university {
+  background: linear-gradient(
+    135deg,
+    #2f8f46 0%,     /* dark university green */
+    #3a973d 45%,    /* main green */
+    #26a157 100%    /* soft green */
+  );
+  color: white;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn-university:hover {
+  background: linear-gradient(
+    135deg,
+    #267c3c 0%,
+    #2f8f46 50%,
+    #1f8f4e 100%
+  );
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+      .step-active {
+        background: linear-gradient(   135deg,
+    #2a672e 0%,
+    #2d7630 50%,     /* deep university green */
+    #239551 100%  /* balanced green */
+    );
+        color: white;
+      }
+      .step-completed {
+        background: #10b981;
+        color: white;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+      <div class="container mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-university text-2xl"></i>
+            <span class="text-xl font-bold">Carry Over Examination Form</span>
+          </div>
+          <a href="dashboard.html" class="hover:text-purple-200">
+            <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Progress Steps -->
+    <div class="bg-white shadow-md py-6">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between max-w-4xl mx-auto">
+          <div class="flex-1 text-center">
+            <div
+              class="step-active w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2 font-bold"
+              id="step1Circle"
+            >
+              1
+            </div>
+            <p class="text-sm font-semibold" id="step1Text">Academic Details</p>
+          </div>
+          <div
+            class="flex-1 border-t-4 border-gray-300 relative top-[-20px]"
+          ></div>
+          <div class="flex-1 text-center">
+            <div
+              class="bg-gray-300 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2 font-bold"
+              id="step2Circle"
+            >
+              2
+            </div>
+            <p class="text-sm text-gray-500" id="step2Text">Personal Info</p>
+          </div>
+          <div
+            class="flex-1 border-t-4 border-gray-300 relative top-[-20px]"
+          ></div>
+          <div class="flex-1 text-center">
+            <div
+              class="bg-gray-300 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2 font-bold"
+              id="step3Circle"
+            >
+              3
+            </div>
+            <p class="text-sm text-gray-500" id="step3Text">
+              Subject Selection
+            </p>
+          </div>
+          <div
+            class="flex-1 border-t-4 border-gray-300 relative top-[-20px]"
+          ></div>
+          <div class="flex-1 text-center">
+            <div
+              class="bg-gray-300 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2 font-bold"
+              id="step4Circle"
+            >
+              4
+            </div>
+            <p class="text-sm text-gray-500" id="step4Text">Contact Details</p>
+          </div>
+          <div
+            class="flex-1 border-t-4 border-gray-300 relative top-[-20px]"
+          ></div>
+          <div class="flex-1 text-center">
+            <div
+              class="bg-gray-300 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2 font-bold"
+              id="step5Circle"
+            >
+              5
+            </div>
+            <p class="text-sm text-gray-500" id="step5Text">Review & Submit</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="container mx-auto px-4 py-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+          <!-- Message -->
+          <div id="message" class="hidden mb-6 p-4 rounded-lg"></div>
+
+          <!-- Multi-Step Form -->
+          <form id="carryOverForm">
+            <!-- Step 1: Academic Details -->
+            <div id="step1" class="form-step">
+              <h2
+                class="text-2xl font-bold text-gray-800 mb-6 flex items-center"
+              >
+                <i class="fas fa-graduation-cap mr-3 text-blue-600"></i>Academic
+                Details
+              </h2>
+
+              <div class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                  <!-- Course -->
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-700 mb-2"
+                    >
+                      <i class="fas fa-book mr-2 text-blue-600"></i>Name of
+                      Course <span class="text-red-500">*</span>
+                    </label>
+                    <select
+                      id="course"
+                      class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                      required
+                    >
+                      <option value="">Select Course</option>
+                      <option value="BCA">
+                        BCA - Bachelor of Computer Applications
+                      </option>
+                      <option value="MCA">
+                        MCA - Master of Computer Applications
+                      </option>
+                      <option value="B.Tech CSE">
+                        B.Tech - Computer Science & Engineering
+                      </option>
+                      <option value="M.Tech CSE">
+                        M.Tech - Computer Science & Engineering
+                      </option>
+                    </select>
+                  </div>
+
+                  <!-- Session -->
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-700 mb-2"
+                    >
+                      <i class="fas fa-calendar mr-2 text-blue-600"></i>Session
+                      <span class="text-red-500">*</span>
+                    </label>
+                    <select
+                      id="session"
+                      class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                      required
+                    >
+                      <option value="">Select Session</option>
+                      <option value="2025-26">2025-26</option>
+                      <option value="2024-25">2024-25</option>
+                      <option value="2023-24">2023-24</option>
+                      <option value="2022-23">2022-23</option>
+                      <option value="2021-22">2021-22</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                  <!-- Branch -->
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-700 mb-2"
+                    >
+                      <i class="fas fa-code-branch mr-2 text-blue-600"></i
+                      >Branch/Specialization <span class="text-red-500">*</span>
+                    </label>
+                    <select
+                      id="branch"
+                      class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                      required
+                      disabled
+                    >
+                      <option value="">Select Course First</option>
+                    </select>
+                  </div>
+
+                  <!-- Year -->
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-700 mb-2"
+                    >
+                      <i class="fas fa-calendar-alt mr-2 text-blue-600"></i>Year
+                      <span class="text-red-500">*</span>
+                    </label>
+                    <select
+                      id="year"
+                      class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                      required
+                    >
+                      <option value="">Select Year</option>
+                      <option value="2026">2026</option>
+                      <option value="2025">2025</option>
+                      <option value="2024">2024</option>
+                      <option value="2023">2023</option>
+                      <option value="2022">2022</option>
+                      <option value="2021">2021</option>
+                      <option value="2020">2020</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Semester -->
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-layer-group mr-2 text-blue-600"></i
+                    >Semester <span class="text-red-500">*</span>
+                  </label>
+                  <select
+                    id="semester"
+                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                    required
+                  >
+                    <option value="">Select Semester</option>
+                    <option value="1ST">1ST Semester</option>
+                    <option value="2ND">2ND Semester</option>
+                    <option value="3RD">3RD Semester</option>
+                    <option value="4TH">4TH Semester</option>
+                    <option value="5TH">5TH Semester</option>
+                    <option value="6TH">6TH Semester</option>
+                    <option value="7TH">7TH Semester</option>
+                    <option value="8TH">8TH Semester</option>
+                  </select>
+                </div>
+
+                <!-- Status -->
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-3">
+                    <i class="fas fa-user-check mr-2 text-blue-600"></i>Status
+                    of Student <span class="text-red-500">*</span>
+                  </label>
+                  <div class="grid md:grid-cols-4 gap-4">
+                    <label
+                      class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-500"
+                    >
+                      <input
+                        type="radio"
+                        name="status"
+                        value="Regular"
+                        class="w-4 h-4 text-blue-600"
+                        required
+                      />
+                      <span class="ml-2 font-medium">Regular</span>
+                    </label>
+                    <label
+                      class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-500"
+                    >
+                      <input
+                        type="radio"
+                        name="status"
+                        value="Readmitted"
+                        class="w-4 h-4 text-blue-600"
+                      />
+                      <span class="ml-2 font-medium">Readmitted</span>
+                    </label>
+                    <label
+                      class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-500"
+                    >
+                      <input
+                        type="radio"
+                        name="status"
+                        value="Ex Student"
+                        class="w-4 h-4 text-blue-600"
+                      />
+                      <span class="ml-2 font-medium">Ex Student</span>
+                    </label>
+                    <label
+                      class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-500"
+                    >
+                      <input
+                        type="radio"
+                        name="status"
+                        value="Carry Over"
+                        class="w-4 h-4 text-blue-600"
+                      />
+                      <span class="ml-2 font-medium">Carry Over</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex justify-end mt-8">
+                <button
+                  type="button"
+                  onclick="nextStep(2)"
+                  class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+                >
+                  Next Step <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Personal Information -->
+            <div id="step2" class="form-step hidden">
+              <h2
+                class="text-2xl font-bold text-gray-800 mb-6 flex items-center"
+              >
+                <i class="fas fa-user mr-3 text-blue-600"></i>Personal
+                Information
+              </h2>
+
+              <div class="space-y-6">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-user-circle mr-2 text-blue-600"></i>Name of
+                    Candidate (As per High School Records)
+                    <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="candidateName"
+                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none uppercase"
+                    placeholder="ENTER NAME IN BLOCK LETTERS"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-user-tie mr-2 text-blue-600"></i>Father's
+                    Name (As per High School Records)
+                    <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="fatherName"
+                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none uppercase"
+                    placeholder="ENTER FATHER'S NAME IN BLOCK LETTERS"
+                    required
+                  />
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-700 mb-2"
+                    >
+                      <i class="fas fa-birthday-cake mr-2 text-blue-600"></i
+                      >Date of Birth <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="date"
+                      id="dob"
+                      class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-700 mb-3"
+                    >
+                      <i class="fas fa-venus-mars mr-2 text-blue-600"></i>Gender
+                      <span class="text-red-500">*</span>
+                    </label>
+                    <div class="flex space-x-6 mt-3">
+                      <label class="flex items-center">
+                        <input
+                          type="radio"
+                          name="gender"
+                          value="Male"
+                          class="w-4 h-4 text-blue-600"
+                          required
+                        />
+                        <span class="ml-2 font-medium">Male</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          type="radio"
+                          name="gender"
+                          value="Female"
+                          class="w-4 h-4 text-blue-600"
+                        />
+                        <span class="ml-2 font-medium">Female</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-3">
+                    <i class="fas fa-users mr-2 text-blue-600"></i>Category
+                    <span class="text-red-500">*</span>
+                  </label>
+                  <div class="grid md:grid-cols-4 gap-4">
+                    <label
+                      class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-500"
+                    >
+                      <input
+                        type="radio"
+                        name="category"
+                        value="General"
+                        class="w-4 h-4 text-blue-600"
+                        required
+                      />
+                      <span class="ml-2 font-medium">General</span>
+                    </label>
+                    <label
+                      class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-500"
+                    >
+                      <input
+                        type="radio"
+                        name="category"
+                        value="SC"
+                        class="w-4 h-4 text-blue-600"
+                      />
+                      <span class="ml-2 font-medium">SC</span>
+                    </label>
+                    <label
+                      class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-500"
+                    >
+                      <input
+                        type="radio"
+                        name="category"
+                        value="ST"
+                        class="w-4 h-4 text-blue-600"
+                      />
+                      <span class="ml-2 font-medium">ST</span>
+                    </label>
+                    <label
+                      class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-500"
+                    >
+                      <input
+                        type="radio"
+                        name="category"
+                        value="OBC"
+                        class="w-4 h-4 text-blue-600"
+                      />
+                      <span class="ml-2 font-medium">OBC</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-700 mb-2"
+                    >
+                      <i class="fas fa-calendar-check mr-2 text-blue-600"></i
+                      >Year of Admission <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="admissionYear"
+                      class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                      placeholder="2022"
+                      required
+                      min="2015"
+                      max="2026"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-700 mb-2"
+                    >
+                      <i class="fas fa-id-badge mr-2 text-blue-600"></i
+                      >Enrollment Number <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="enrollmentNo"
+                      class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                      placeholder="Enter Enrollment Number"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-id-card mr-2 text-blue-600"></i>Roll Number
+                    (11 Digits) <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="rollNo"
+                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                    placeholder="33019900604"
+                    required
+                    pattern="\d{11}"
+                    maxlength="11"
+                    title="Please enter exactly 11 digits"
+                  />
+                  <p class="text-xs text-gray-500 mt-1">
+                    Enter your 11-digit roll number
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex justify-between mt-8">
+                <button
+                  type="button"
+                  onclick="prevStep(1)"
+                  class="bg-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-400 transition"
+                >
+                  <i class="fas fa-arrow-left mr-2"></i>Previous
+                </button>
+                <button
+                  type="button"
+                  onclick="nextStep(3)"
+                  class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+                >
+                  Next Step <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Subject Selection -->
+            <div id="step3" class="form-step hidden">
+              <h2
+                class="text-2xl font-bold text-gray-800 mb-6 flex items-center"
+              >
+                <i class="fas fa-book-open mr-3 text-blue-600"></i>Subject
+                Selection
+              </h2>
+
+              <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+                <p class="text-blue-800 font-semibold">
+                  <i class="fas fa-info-circle mr-2"></i>Select the subjects for
+                  carry over examination
+                </p>
+              </div>
+
+              <!-- Theory Subjects -->
+              <div class="mb-8">
+                <h3
+                  class="text-xl font-bold text-gray-800 mb-4 flex items-center"
+                >
+                  <i class="fas fa-pencil-alt mr-2 text-green-600"></i>Theory
+                  Subjects
+                </h3>
+                <div class="overflow-x-auto">
+                  <table class="w-full border-2 border-gray-300">
+                    <thead class="bg-gray-100">
+                      <tr>
+                        <th
+                          class="px-4 py-3 text-left border-2 border-gray-300 w-16"
+                        >
+                          Select
+                        </th>
+                        <th
+                          class="px-4 py-3 text-left border-2 border-gray-300"
+                        >
+                          Subject Name
+                        </th>
+                        <th
+                          class="px-4 py-3 text-left border-2 border-gray-300 w-32"
+                        >
+                          Subject Code
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody id="theorySubjectsTable">
+                      <!-- Rows will be added dynamically -->
+                    </tbody>
+                  </table>
+                  <button
+                    type="button"
+                    onclick="addTheoryRow()"
+                    class="mt-3 bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition text-sm"
+                  >
+                    <i class="fas fa-plus mr-2"></i>Add Theory Subject
+                  </button>
+                </div>
+              </div>
+
+              <!-- Practical Subjects -->
+              <div class="mb-8">
+                <h3
+                  class="text-xl font-bold text-gray-800 mb-4 flex items-center"
+                >
+                  <i class="fas fa-flask mr-2 text-purple-600"></i>Practical
+                  Subjects
+                </h3>
+                <div class="overflow-x-auto">
+                  <table class="w-full border-2 border-gray-300">
+                    <thead class="bg-gray-100">
+                      <tr>
+                        <th
+                          class="px-4 py-3 text-left border-2 border-gray-300 w-16"
+                        >
+                          Select
+                        </th>
+                        <th
+                          class="px-4 py-3 text-left border-2 border-gray-300"
+                        >
+                          Subject Name
+                        </th>
+                        <th
+                          class="px-4 py-3 text-left border-2 border-gray-300 w-32"
+                        >
+                          Subject Code
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody id="practicalSubjectsTable">
+                      <!-- Rows will be added dynamically -->
+                    </tbody>
+                  </table>
+                  <button
+                    type="button"
+                    onclick="addPracticalRow()"
+                    class="mt-3 bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition text-sm"
+                  >
+                    <i class="fas fa-plus mr-2"></i>Add Practical Subject
+                  </button>
+                </div>
+              </div>
+
+              <!-- Fee Summary -->
+              <div class="bg-green-50 border-2 border-green-300 rounded-lg p-6">
+                <h4 class="font-bold text-lg text-green-800 mb-3">
+                  Fee Summary
+                </h4>
+                <div class="space-y-2 text-green-800">
+                  <p>
+                    Theory Subjects: <span id="theoryCount">0</span> × ₹500 =
+                    ₹<span id="theoryFee">0</span>
+                  </p>
+                  <p>
+                    Practical Subjects: <span id="practicalCount">0</span> ×
+                    ₹300 = ₹<span id="practicalFee">0</span>
+                  </p>
+                  <hr class="border-green-300" />
+                  <p class="text-xl font-bold">
+                    Total Payable: ₹<span id="totalFee">0</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex justify-between mt-8">
+                <button
+                  type="button"
+                  onclick="prevStep(2)"
+                  class="bg-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-400 transition"
+                >
+                  <i class="fas fa-arrow-left mr-2"></i>Previous
+                </button>
+                <button
+                  type="button"
+                  onclick="nextStep(4)"
+                  class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+                >
+                  Next Step <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 4: Contact Details -->
+            <div id="step4" class="form-step hidden">
+              <h2
+                class="text-2xl font-bold text-gray-800 mb-6 flex items-center"
+              >
+                <i class="fas fa-address-book mr-3 text-blue-600"></i>Contact
+                Details
+              </h2>
+
+              <div class="space-y-6">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-mobile-alt mr-2 text-blue-600"></i
+                    >Student's Mobile Number <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="studentMobile"
+                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                    placeholder="Enter 10-digit mobile number"
+                    required
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-envelope mr-2 text-blue-600"></i>Contact
+                    Email ID <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="studentEmail"
+                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                    placeholder="your.email@example.com"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-phone mr-2 text-blue-600"></i>Father's
+                    Mobile Number (Optional)
+                  </label>
+                  <input
+                    type="tel"
+                    id="fatherMobile"
+                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                  />
+                </div>
+              </div>
+
+              <div class="flex justify-between mt-8">
+                <button
+                  type="button"
+                  onclick="prevStep(3)"
+                  class="bg-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-400 transition"
+                >
+                  <i class="fas fa-arrow-left mr-2"></i>Previous
+                </button>
+                <button
+                  type="button"
+                  onclick="nextStep(5)"
+                  class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+                >
+                  Next Step <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 5: Review & Submit -->
+            <div id="step5" class="form-step hidden">
+              <h2
+                class="text-2xl font-bold text-gray-800 mb-6 flex items-center"
+              >
+                <i class="fas fa-clipboard-check mr-3 text-blue-600"></i>Review
+                & Submit
+              </h2>
+
+              <div id="reviewContent" class="space-y-6 mb-6">
+                <!-- Review content will be populated by JavaScript -->
+              </div>
+
+              <!-- Declaration -->
+              <div
+                class="bg-yellow-50 border-2 border-yellow-300 rounded-lg p-6 mb-6"
+              >
+                <h4 class="font-bold text-yellow-800 mb-3">Declaration</h4>
+                <p class="text-yellow-800 text-sm mb-4">
+                  I hereby declare that the information given above has been
+                  filled by me and are correct to the best of my knowledge and
+                  belief. I am aware that my result shall be declared as per the
+                  provision of the ordinance of Shobhit University, Gangoh as
+                  applicable on me.
+                </p>
+                <label class="flex items-start">
+                  <input
+                    type="checkbox"
+                    id="declaration"
+                    class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 mt-1"
+                    required
+                  />
+                  <span class="ml-3 text-yellow-800 font-semibold"
+                    >I agree to the above declaration</span
+                  >
+                </label>
+              </div>
+
+              <div class="flex justify-between mt-8">
+                <button
+                  type="button"
+                  onclick="prevStep(4)"
+                  class="bg-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-400 transition"
+                >
+                  <i class="fas fa-arrow-left mr-2"></i>Previous
+                </button>
+                <button
+                  type="submit"
+                  class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition"
+                >
+                  <i class="fas fa-paper-plane mr-2"></i>Proceed to Payment
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/toast-notification.js"></script>
+    <script src="assets/js/form-validation.js"></script>
+    <script src="js/form.js" ></script>
+    </body>
+</html>

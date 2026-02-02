@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Profile - Shobhit University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+       .gradient-bg {
+  background: linear-gradient(
+    135deg,
+   
+    #3a973d 50%,     /* deep university green */
+    #26a157 100%  /* balanced green */
+    /* light edge */
+  );
+}
+.btn-university {
+  background: linear-gradient(
+    135deg,
+    #2f8f46 0%,     /* dark university green */
+    #3a973d 45%,    /* main green */
+    #26a157 100%    /* soft green */
+  );
+  color: white;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn-university:hover {
+  background: linear-gradient(
+    135deg,
+    #267c3c 0%,
+    #2f8f46 50%,
+    #1f8f4e 100%
+  );
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-6">
+                    <a href="faculty-dashboard.html" class="flex items-center space-x-3">
+                        <i class="fas fa-university text-2xl"></i>
+                        <span class="text-xl font-bold">Faculty Portal</span>
+                    </a>
+                    
+                    <div class="hidden md:flex space-x-4">
+                        <a href="faculty-dashboard.html" class="hover:bg-white hover:bg-opacity-20 px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-home mr-2"></i>Dashboard
+                        </a>
+                        <a href="faculty-applications.html" class="hover:bg-white hover:bg-opacity-20 px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-clipboard-list mr-2"></i>Applications
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="faculty-profile.html" class="bg-white bg-opacity-20 p-2 rounded-lg">
+                        <i class="fas fa-user-circle text-2xl"></i>
+                    </a>
+                    <a href="faculty-login.html" id="logoutBtn" class="hover:bg-white hover:bg-opacity-20 p-2 rounded-lg transition">
+                        <i class="fas fa-sign-out-alt text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Profile Header -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden mb-8">
+            <div class="gradient-bg p-8 text-white">
+                <div class="flex items-center space-x-6">
+                    <div class="bg-white w-32 h-32 rounded-full flex items-center justify-center text-purple-600 text-5xl font-bold">
+                        <span id="facultyInitials">RK</span>
+                    </div>
+                    <div class="flex-1">
+                        <h1 class="text-3xl font-bold mb-2" id="facultyNameDisplay">Dr. Rajesh Kumar</h1>
+                        <p class="text-purple-100 text-lg mb-1" id="facultyRoleDisplay">Associate Professor</p>
+                        <p class="text-purple-200" id="facultyDeptDisplay">Computer Science & Engineering Department</p>
+                        <div class="flex items-center space-x-4 mt-4">
+                            <span class="bg-white bg-opacity-20 px-4 py-1 rounded-full text-sm">
+                                <i class="fas fa-id-badge mr-2"></i><span id="facultyIdDisplay">FAC001</span>
+                            </span>
+                            <span class="bg-white bg-opacity-20 px-4 py-1 rounded-full text-sm">
+                                <i class="fas fa-envelope mr-2"></i><span id="facultyEmailDisplay">rajesh@example.com</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Profile Details -->
+            <div class="md:col-span-2 space-y-6">
+                <!-- Personal Information -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-user mr-3 text-blue-600"></i>Personal Information
+                        </h2>
+                        <button onclick="toggleEdit('personal')" class="text-blue-600 hover:text-blue-800 font-semibold">
+                            <i class="fas fa-edit mr-1"></i>Edit
+                        </button>
+                    </div>
+
+                    <div id="personalView" class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-sm text-gray-500">Full Name</p>
+                            <p class="font-semibold text-gray-800">Dr. Rajesh Kumar</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Faculty ID</p>
+                            <p class="font-semibold text-gray-800">FAC001</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Email Address</p>
+                            <p class="font-semibold text-gray-800">rajesh.kumar@shobhituniversity.ac.in</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Mobile Number</p>
+                            <p class="font-semibold text-gray-800">+91 98765 43210</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Department</p>
+                            <p class="font-semibold text-gray-800">Computer Science & Engineering</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Designation</p>
+                            <p class="font-semibold text-gray-800">Associate Professor</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Date of Joining</p>
+                            <p class="font-semibold text-gray-800">15 August 2015</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Employee Code</p>
+                            <p class="font-semibold text-gray-800">EMP2015001</p>
+                        </div>
+                    </div>
+
+                    <div id="personalEdit" class="hidden space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                                <input type="email" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none" value="rajesh.kumar@shobhituniversity.ac.in">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Mobile Number</label>
+                                <input type="tel" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none" value="+91 98765 43210">
+                            </div>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button onclick="saveChanges('personal')" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                <i class="fas fa-save mr-2"></i>Save Changes
+                            </button>
+                            <button onclick="toggleEdit('personal')" class="bg-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-400 transition">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Change Password -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-key mr-3 text-green-600"></i>Change Password
+                    </h2>
+                    <form id="passwordForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Current Password</label>
+                            <input type="password" id="currentPassword" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">New Password</label>
+                            <input type="password" id="newPassword" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none" required minlength="8">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none" required>
+                        </div>
+                        <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition font-semibold">
+                            <i class="fas fa-lock mr-2"></i>Update Password
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Activity Log -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-history mr-3 text-purple-600"></i>Recent Activity
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <div class="bg-blue-100 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-semibold text-gray-800">Approved Application #APP1737650002</p>
+                                <p class="text-xs text-gray-500">23 Jan 2026, 11:30 AM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <div class="bg-green-100 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-sign-in-alt text-green-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-semibold text-gray-800">Logged in to Faculty Portal</p>
+                                <p class="text-xs text-gray-500">23 Jan 2026, 09:15 AM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <div class="bg-purple-100 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-file-download text-purple-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-semibold text-gray-800">Generated Monthly Report</p>
+                                <p class="text-xs text-gray-500">22 Jan 2026, 04:20 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Statistics -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">My Statistics</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-blue-600 w-10 h-10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-clipboard-check text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-600">Reviewed</p>
+                                    <p class="text-xl font-bold text-gray-800">32</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-green-600 w-10 h-10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check-circle text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-600">Approved</p>
+                                    <p class="text-xl font-bold text-gray-800">28</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-red-600 w-10 h-10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-times-circle text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-600">Rejected</p>
+                                    <p class="text-xl font-bold text-gray-800">4</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Settings -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Account Settings</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg transition cursor-pointer">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-bell text-gray-600"></i>
+                                <span class="text-sm font-semibold text-gray-700">Email Notifications</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg transition cursor-pointer">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-mobile-alt text-gray-600"></i>
+                                <span class="text-sm font-semibold text-gray-700">SMS Alerts</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Info -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">System Info</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Last Login</span>
+                            <span class="font-semibold text-gray-800">23 Jan 2026, 09:15 AM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Login IP</span>
+                            <span class="font-semibold text-gray-800">192.168.1.100</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Browser</span>
+                            <span class="font-semibold text-gray-800">Chrome 120</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Account Status</span>
+                            <span class="font-semibold text-green-600">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/toast-notification.js"></script>
+    <script src="assets/js/faculty-auth.js"></script>
+    <script src="js/fac-profile.js">
+        // Check authentication
+           </script>
+</body>
+</html>
